@@ -1,0 +1,30 @@
+[workspace]
+members = [
+    "crates/gol-core",
+    "crates/evolution",
+    "crates/structures",
+    "crates/analysis",
+    "native",
+    "wasm",
+]
+resolver = "2"
+
+[workspace.dependencies]
+serde      = { version = "1", features = ["derive"] }
+thiserror  = "1"
+rand       = { version = "0.8", features = ["small_rng"] }
+log        = "0.4"
+uuid       = { version = "1", features = ["v4", "serde"] }
+rayon      = "1.10"
+
+[profile.release]
+opt-level     = 3
+lto           = true
+codegen-units = 1
+panic         = "abort"
+
+# Profil dédié WASM : taille binaire minimale
+[profile.wasm-release]
+inherits  = "release"
+opt-level = "z"          # Optimise pour la taille (pas la vitesse)
+lto       = true

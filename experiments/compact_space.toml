@@ -1,0 +1,38 @@
+[simulation]
+grid_width           = 100
+grid_height          = 100
+topology             = "toroidal"
+steps_per_generation = 80
+max_generations      = 2000
+random_seed          = 7
+threads              = 0
+
+[population]
+initial_size   = 60
+max_size       = 200
+initialization = "random"
+
+[selection]
+algorithm     = "elitist"
+tournament_k  = 3
+survival_rate = 0.35
+
+[mutation]
+rate_positional  = 0.20
+rate_timing      = 0.05
+rate_directional = 0.15
+rate_additive    = 0.02
+rate_collision   = 0.08
+
+[fitness]
+weight_survival   = 0.40
+weight_lifespan   = 0.10
+weight_offspring  = 0.20
+weight_territory  = 0.20
+weight_efficiency = 0.10
+
+[output]
+save_interval  = 100
+output_dir     = "./data/compact_space/"
+log_level      = "info"
+export_csv     = true

@@ -1,0 +1,42 @@
+[package]
+name    = "native"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "glider-evolution"
+path = "src/main.rs"
+
+[features]
+default  = ["parallel"]
+parallel = ["gol-core/parallel", "rayon"]
+
+[dependencies]
+gol-core   = { path = "../crates/gol-core" }
+evolution  = { path = "../crates/evolution" }
+analysis   = { path = "../crates/analysis" }
+structures = { path = "../crates/structures" }
+
+serde      = { workspace = true }
+rand       = { workspace = true }
+log        = { workspace = true }
+rayon      = { version = "1.10", optional = true }
+thiserror  = { workspace = true }
+
+clap       = { version = "4", features = ["derive"] }
+crossterm  = "0.27"
+env_logger = "0.11"
+csv        = "1"
+toml       = "0.8"
+anyhow     = "1"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name    = "gol_step"
+harness = false
+
+[[bench]]
+name    = "evolution_cycle"
+harness = false

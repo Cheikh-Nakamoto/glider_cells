@@ -1,0 +1,11 @@
+[package]
+name    = "analysis"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gol-core  = { path = "../gol-core" }
+evolution = { path = "../evolution" }
+serde     = { workspace = true }
+uuid      = { workspace = true }
+log       = { workspace = true }

@@ -1,0 +1,25 @@
+# Glider Evolution — Fichiers générés et temporaires
+target/
+node_modules/
+web/dist/
+web/src/wasm/
+
+# Données de simulation
+data/runs/
+
+# Environnement
+.env
+.env.local
+
+# Éditeurs
+.vscode/
+*.swp
+*.swo
+.idea/
+
+# Benchmark
+criterion/
+
+# OS
+.DS_Store
+Thumbs.db

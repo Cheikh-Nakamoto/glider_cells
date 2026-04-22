@@ -1,0 +1,16 @@
+[package]
+name    = "gol-core"
+version = "0.1.0"
+edition = "2021"
+
+# Compatible no_std pour WASM minimal
+[features]
+default   = ["std"]
+std       = []
+parallel  = ["dep:rayon"]   # Activé uniquement en mode natif
+
+[dependencies]
+bitvec  = "1"
+serde   = { workspace = true }
+rand    = { workspace = true }
+rayon   = { version = "1.10", optional = true }

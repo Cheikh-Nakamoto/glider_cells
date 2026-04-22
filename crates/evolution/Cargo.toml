@@ -1,0 +1,13 @@
+[package]
+name    = "evolution"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gol-core   = { path = "../gol-core" }
+structures = { path = "../structures" }
+serde      = { workspace = true }
+rand       = { workspace = true }
+uuid       = { workspace = true }
+thiserror  = { workspace = true }
+log        = { workspace = true }
